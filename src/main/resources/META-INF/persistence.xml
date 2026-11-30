@@ -19,12 +19,20 @@ https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
             <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/testClientes"/>
             <property name="jakarta.persistence.jdbc.user" value="root"/>
             <property name="jakarta.persistence.jdbc.password" value="abc123."/>
+            <!-- Pool HikariCP -->
+            <property name="hibernate.connection.provider_class"
+
+                      value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+
+            <property name="hibernate.hikari.minimumIdle" value="5"/>
+            <property name="hibernate.hikari.maximumPoolSize" value="20"/>
+
+
             <!-- Configuración de Hibernate -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
-
             <!-- Aquí cambio lo q quiero q haga en los esquemas-->
             <property name="hibernate.hbm2ddl.auto" value="update"/>
-            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.show_sql" value="false"/>    <!-- cambiar eso a false para lo de los errores-->
             <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>

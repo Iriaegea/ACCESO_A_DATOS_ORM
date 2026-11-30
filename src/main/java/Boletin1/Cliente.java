@@ -3,6 +3,8 @@ package Boletin1;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name= "clientes")
 public class Cliente {
@@ -13,6 +15,9 @@ public class Cliente {
     @Column(nullable = false, length = 100)
     String nombre;
 
+    @Column
+    LocalDate fechaNac;
+
 
     public Cliente() {
 
@@ -20,6 +25,12 @@ public class Cliente {
 
     public Cliente( String nombre) {
         this.nombre = nombre;
+
+    }
+
+    public Cliente( String nombre, LocalDate fechaNac) {
+        this.nombre = nombre;
+        this.fechaNac = fechaNac;
     }
 
     public int getId() {
